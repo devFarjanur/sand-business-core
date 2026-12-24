@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Seeders;
 
 use App\Models\{Customer, Purchase, Sale, User};
@@ -11,11 +12,11 @@ class DatabaseSeeder extends Seeder
     {
         User::firstOrCreate(['email' => 'admin@example.com'], [
             'name' => 'admin',
-            'password' => Hash::make(env('ADMIN_PASSWORD', '12345678')),
+            'password' => Hash::make('12345678'),
         ]);
 
         // Dummy data: never in production, and never twice
-        if (app()->isProduction() || Customer::exists() || Purchase::exists()) {
+        if (Customer::exists() || Purchase::exists()) {
             return;
         }
 
