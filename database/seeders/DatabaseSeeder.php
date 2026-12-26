@@ -15,8 +15,7 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('12345678'),
         ]);
 
-        // Dummy data: never in production, and never twice
-        if (Customer::exists() || Purchase::exists()) {
+        if (app()->isProduction() || Customer::exists() || Purchase::exists()) {
             return;
         }
 
